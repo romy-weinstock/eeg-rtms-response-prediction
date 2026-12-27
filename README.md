@@ -8,7 +8,7 @@ Seven pre-specified analyses were run: a primary feature (frontal alpha asymmetr
 
 **Headline finding:** FAA shows a weak but consistent association with responder status (elastic-net balanced accuracy 0.577-0.618 depending on preprocessing arm, p<0.05 in most configurations) that is robust to two preprocessing choices but not improved by adding synchrony features or expanding to the full ~5,000-feature bank with nonlinear models. Both independent biomarker replication checks (Bailey et al.'s theta connectivity; Roelofs et al.'s IAF-proximity) returned null results in this cohort.
 
-**Stack:** Python, MNE-Python, scikit-learn, XGBoost. Full methodology and citations in [`docs/modelling_decisions.md`]; full build narrative in [`docs/development_log.md`]).
+**Stack:** Python, MNE-Python, scikit-learn, XGBoost. Full methodology and citations in [`docs/modelling_decisions.md`](docs/modelling_decisions.md); full build narrative in [`docs/development_log.md`](docs/development_log.md).
 
 ## Results at a glance
 
@@ -34,20 +34,20 @@ Seven pre-specified analyses were run: a primary feature (frontal alpha asymmetr
 
 ### Documents
 
-**[`docs/modelling_decisions.md`]** - every design decision, with reasoning and citations, made *before* results were seen. Read this to understand *why* the project is shaped the way it is. Covers: primary/secondary feature pool selection (Decisions 1-4), the Bailey biomarker's exclusion from the primary pool and repositioning as a standalone replication check (Decision 5), Kuramoto synchrony rationale (Decision 6), classifier/metric/deconfounding choices (Decision 7), and the Arm 4 feature-selection methodology addendum.
+**[`docs/modelling_decisions.md`](docs/modelling_decisions.md)** - every design decision, with reasoning and citations, made *before* results were seen. Read this to understand *why* the project is shaped the way it is. Covers: primary/secondary feature pool selection (Decisions 1-4), the Bailey biomarker's exclusion from the primary pool and repositioning as a standalone replication check (Decision 5), Kuramoto synchrony rationale (Decision 6), classifier/metric/deconfounding choices (Decision 7), and the Arm 4 feature-selection methodology addendum.
 
-**[`docs/development_log.md`]** - the full chronological build narrative, session by session: what was tried, what broke, what changed and why, in the order it happened. Read this for the *story* of the project - cohort validation, preprocessing pipeline development, feature extraction, and each modelling arm's build process and results, including bugs caught and how they were diagnosed.
+**[`docs/development_log.md`](docs/development_log.md)** - the full chronological build narrative, session by session: what was tried, what broke, what changed and why, in the order it happened. Read this for the *story* of the project - cohort validation, preprocessing pipeline development, feature extraction, and each modelling arm's build process and results, including bugs caught and how they were diagnosed.
 
-**[`docs/feature_extraction_notes.md`]** - implementation-level detail for every feature extraction function (band power, PLI, coherence/PLV, Kuramoto, IAF-proximity, Bailey theta PLI): validation methodology, tool choices, bugs caught, full-cohort QC results. Read this if you want to know exactly how a specific feature was computed and verified.
+**[`docs/feature_extraction_notes.md`](docs/feature_extraction_notes.md)** - implementation-level detail for every feature extraction function (band power, PLI, coherence/PLV, Kuramoto, IAF-proximity, Bailey theta PLI): validation methodology, tool choices, bugs caught, full-cohort QC results. Read this if you want to know exactly how a specific feature was computed and verified.
 
-**[`docs/preprocessing_notes.md`]** - the preprocessing pipeline in detail: documented deviations from the original TDBRAIN methodology, HEOG correction approach, known limitations.
+**[`docs/preprocessing_notes.md`](docs/preprocessing_notes.md)** - the preprocessing pipeline in detail: documented deviations from the original TDBRAIN methodology, HEOG correction approach, known limitations.
 
 ### Notebooks (numbered in build order)
 
 | Notebook | Contents |
 |---|---|
 | `00_mne_fundamentals_tutorial.ipynb` | MNE-Python tool-learning (ICA exploration) - not the final pipeline |
-| `1_cohort_exploration.ipynb` | Cohort definition and validation: MDD filtering, baseline-session investigation, Responder-label verification |
+| `01_cohort_exploration.ipynb` | Cohort definition and validation: MDD filtering, baseline-session investigation, Responder-label verification |
 | `02_preprocessing_pilot.ipynb` | Preprocessing methodology, built and validated on one pilot subject |
 | `03_batch_test.ipynb` | Preprocessing validated on a 6-subject stratified batch |
 | `04_full_cohort_run.ipynb` | Preprocessing run across the full 160-subject cohort |
@@ -70,8 +70,8 @@ Seven pre-specified analyses were run: a primary feature (frontal alpha asymmetr
 ## Reproducing this
 
 - **Data access**: raw TDBRAIN data is not included in this repository and this project is not clone-and-run. The dataset is provided by the Brainclinics Foundation under a Data Use Agreement that restricts redistribution - access must be requested independently (see Data, below).
-- **Environment**: Python 3.11, conda environment `eeg-rtms`; see `requirements.txt` for dependencies (MNE-Python, MNE-Connectivity, scikit-learn, XGBoost, pandas, scipy).
-- **Pipeline order**: `00` (tool-learning, not part of the final pipeline) -> `1` (cohort definition and validation) -> `02`-`04` (preprocessing) -> `05` (pre-extraction assumption checks) -> `06`-`07` (feature extraction) -> `08`-`13` (modelling arms and supplementary tests).
+- **Environment**: Python 3.11, conda environment `eeg-rtms`; `pip install -r requirements.txt` installs the pinned dependencies (MNE-Python, MNE-Connectivity, autoreject, scikit-learn, XGBoost, pandas, SciPy, statsmodels).
+- **Pipeline order**: `00` (tool-learning, not part of the final pipeline) -> `01` (cohort definition and validation) -> `02`-`04` (preprocessing) -> `05` (pre-extraction assumption checks) -> `06`-`07` (feature extraction) -> `08`-`13` (modelling arms and supplementary tests).
 
 ## Data
 
